@@ -11,18 +11,16 @@ echo "ok nested --out created"
 
 # N3: --out is an existing file -> exit 1, one-line message, no traceback
 echo "x" > "$T/afile"
-set +e
-uv run --project "$MMFL_PROJECT" mmfl run-all --seed 42 --out "$T/afile" > "$T/o3" 2> "$T/e3"; rc=$?
-set -e
+rc=0
+uv run --project "$MMFL_PROJECT" mmfl run-all --seed 42 --out "$T/afile" > "$T/o3" 2> "$T/e3" || rc=$?
 [ "$rc" -eq 1 ] || { echo "FAIL: --out file gave exit $rc (want 1)"; exit 1; }
 [ "$(wc -l < "$T/e3" | tr -d ' ')" -eq 1 ] && ! grep -q Traceback "$T/e3" || { echo "FAIL: stderr not a one-line error"; cat "$T/e3"; exit 1; }
 echo "ok --out is a file: exit 1, one-line stderr"
 
 # N4: --seed abc and negative seed -> exit 2 with usage
 for bad in abc -5; do
-  set +e
-  uv run --project "$MMFL_PROJECT" mmfl run-all --seed "$bad" --out "$T/bad" > /dev/null 2> "$T/e4"; rc=$?
-  set -e
+  rc=0
+  uv run --project "$MMFL_PROJECT" mmfl run-all --seed "$bad" --out "$T/bad" > /dev/null 2> "$T/e4" || rc=$?
   [ "$rc" -eq 2 ] || { echo "FAIL: --seed $bad gave exit $rc (want 2)"; exit 1; }
   grep -q "usage:" "$T/e4" || { echo "FAIL: no usage message for --seed $bad"; exit 1; }
 done
@@ -30,7 +28,7 @@ done
 echo "ok invalid seeds exit 2 with usage"
 
 # missing --out -> exit 2
-set +e; uv run --project "$MMFL_PROJECT" mmfl run-all --seed 1 > /dev/null 2>&1; rc=$?; set -e
+rc=0; uv run --project "$MMFL_PROJECT" mmfl run-all --seed 1 > /dev/null 2>&1 || rc=$?
 [ "$rc" -eq 2 ] || { echo "FAIL: missing --out gave exit $rc (want 2)"; exit 1; }
 echo "ok missing --out exits 2"
 
@@ -43,7 +41,7 @@ echo "ok default seed is 42"
 
 # N6: --help exits 0, unknown subcommand exits non-zero
 uv run --project "$MMFL_PROJECT" mmfl --help > /dev/null
-set +e; uv run --project "$MMFL_PROJECT" mmfl nonsense > /dev/null 2>&1; rc=$?; set -e
+rc=0; uv run --project "$MMFL_PROJECT" mmfl nonsense > /dev/null 2>&1 || rc=$?
 [ "$rc" -ne 0 ] || { echo "FAIL: unknown subcommand exited 0"; exit 1; }
 echo "ok --help exits 0, unknown subcommand fails"
 
