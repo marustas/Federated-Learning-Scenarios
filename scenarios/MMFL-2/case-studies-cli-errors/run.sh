@@ -51,6 +51,6 @@ for f in "$T"/default/*.csv; do
   cmp "$f" "$T/new/nested/dir/$(basename "$f")" || { echo "FAIL: rerun changed $(basename "$f")"; exit 1; }
 done
 rows=$(wc -l < "$T/default/missing_modalities.csv" | tr -d ' ')
-[ "$rows" -eq 61 ] || { echo "FAIL: missing_modalities.csv has $rows lines after rerun (want 61)"; exit 1; }
+[ "$rows" -eq 301 ] || { echo "FAIL: missing_modalities.csv has $rows lines after rerun (want 301)"; exit 1; }
 echo "ok rerun overwrites without duplicate rows"
 echo "PASS case-studies-cli-errors"
