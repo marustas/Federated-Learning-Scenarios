@@ -1,0 +1,6 @@
+{
+  "jiraId": "MMFL-2",
+  "subtask": "MMFL-5",
+  "description": "only numpy and matplotlib at runtime, run works with network denied, no DL framework, no child processes (AC-10)",
+  "generatedBy": "implementor-agent"
+}
