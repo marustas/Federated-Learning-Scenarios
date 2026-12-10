@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AC-04, AC-05, AC-06, AC-07: report sections, setup facts, settings, table columns, findings.
+# AC-04, AC-05, AC-06, AC-07, AC-11: report sections, seed list, setup facts, settings, table columns (mean ± std), findings.
 set -euo pipefail
 MMFL_PROJECT=${MMFL_PROJECT:-${DEV_ROOT:-$HOME/Development}/multimodal-fl}
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
@@ -13,19 +13,21 @@ from pathlib import Path
 out = Path(sys.argv[1])
 report = (out / "report.md").read_text()
 assert report.startswith("# "), "report has no title"
+assert "- Seeds: 42, 43, 44, 45, 46" in report, "report does not list the 5 seeds"
+print("ok report lists seeds 42..46")
 sections = report.split("\n## ")[1:]
 assert len(sections) == 3, f"{len(sections)} case-study sections"
 
 HEADER = ["setting", "strategy", "acc both", "acc only a", "acc only b"]
 EXPECT = {
-    "Missing modalities": dict(settings=["baseline"], facts=["10 clients", "4 hold both", "3 only A", "3 only B", "5 classes", "30 rounds"]),
+    "Missing modalities": dict(settings=["baseline"], facts=["10 clients", "4 hold both", "3 only A", "3 only B", "5 classes", "30 rounds", "min–max over all seeds"]),
     "Non-IID labels": dict(
         settings=["IID", "mild", "strong", "extreme"],
-        facts=["IID: Dirichlet α = 100", "mild: Dirichlet α = 1.0", "strong: Dirichlet α = 0.3", "extreme: Dirichlet α = 0.1", "min–max"],
+        facts=["IID: Dirichlet α = 100", "mild: Dirichlet α = 1.0", "strong: Dirichlet α = 0.3", "extreme: Dirichlet α = 0.1", "min–max over all seeds"],
     ),
     "Noisy modality": dict(
         settings=["0%", "25%", "50%", "75%"],
-        facts=["3×", "signal std", "0%: 0 of 7", "25%: 2 of 7", "50%: 4 of 7", "75%: 5 of 7"],
+        facts=["3×", "signal std", "varies with the seed", "0%: 0 of 7", "25%: 2 of 7", "50%: 4 of 7", "75%: 5 of 7"],
     ),
 }
 for sec in sections:
@@ -50,7 +52,10 @@ for sec in sections:
     seen = []
     for setting, strategy, *accs in data:
         assert strategy in ("FedAvg", "Modality-aware"), strategy
-        assert all(0.0 <= float(a) <= 1.0 for a in accs), f"{title}: accuracy out of range {accs}"
+        for a in accs:  # T-26: every cell is "mean ± std", both in [0, 1]
+            m = re.fullmatch(r"(\d\.\d{3}) ± (\d\.\d{3})", a)
+            assert m, f"{title}: cell {a!r} is not 'mean ± std'"
+            assert 0.0 <= float(m.group(1)) <= 1.0 and 0.0 <= float(m.group(2)) <= 1.0, f"{title}: {a}"
         seen.append(setting)
     assert [s for i, s in enumerate(seen) if i % 2 == 0] == spec["settings"], f"{title}: settings {seen}"
     # finding: 2-3 sentences

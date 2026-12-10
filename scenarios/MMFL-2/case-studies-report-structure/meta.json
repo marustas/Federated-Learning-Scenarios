@@ -1,6 +1,6 @@
 {
   "jiraId": "MMFL-2",
   "subtask": "MMFL-5",
-  "description": "report sections, setup facts, alpha and noise settings, table columns, 2-3 sentence findings (AC-04, AC-05, AC-06, AC-07)",
+  "description": "report sections, setup facts, alpha and noise settings, seed list, mean ± std table cells, 2-3 sentence findings (AC-04, AC-05, AC-06, AC-07, AC-11)",
   "generatedBy": "implementor-agent"
 }
