@@ -1,0 +1,6 @@
+{
+  "jiraId": "MMFL-2",
+  "subtask": "MMFL-5",
+  "description": "CLI edge cases: missing out dir, bad out, bad seed, default seed, help, unknown command, rerun overwrite",
+  "generatedBy": "implementor-agent"
+}
