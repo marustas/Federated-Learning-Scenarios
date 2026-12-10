@@ -1,0 +1,6 @@
+{
+  "jiraId": "MMFL-2",
+  "subtask": "MMFL-7",
+  "description": "missing-modalities learning curve rises: mean acc_both over 5 seeds, round 30 >= round 1 + 0.20 and >= round 10 + 0.02, per strategy (AC-11, T-31)",
+  "generatedBy": "implementor-agent"
+}
