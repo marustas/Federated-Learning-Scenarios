@@ -1,0 +1,6 @@
+{
+  "jiraId": "MMFL-2",
+  "subtask": "MMFL-5",
+  "description": "two seed-42 runs give byte-identical CSVs and report; a different seed differs (AC-02)",
+  "generatedBy": "implementor-agent"
+}

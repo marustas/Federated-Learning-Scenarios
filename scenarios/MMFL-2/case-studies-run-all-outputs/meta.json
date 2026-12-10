@@ -1,0 +1,6 @@
+{
+  "jiraId": "MMFL-2",
+  "subtask": "MMFL-5",
+  "description": "run-all writes report.md, 3 CSVs and 3 PNGs; CSV schema, 30 rounds, both strategies per setting (AC-01, AC-03, AC-04, AC-08)",
+  "generatedBy": "implementor-agent"
+}

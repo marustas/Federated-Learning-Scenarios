@@ -1,0 +1,6 @@
+{
+  "jiraId": "MMFL-2",
+  "subtask": "MMFL-5",
+  "description": "run-all wall-clock time under 300 s on a warm environment (AC-09)",
+  "generatedBy": "implementor-agent"
+}
